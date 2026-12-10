@@ -2,14 +2,16 @@
 # Copyright 2016 LasLabs Inc.
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 # this is needed to generate connection string
-import pymssql
+import mssql_python
 import sqlalchemy
 from sqlalchemy import text
 
 from odoo import fields, models
 
-assert pymssql
+assert mssql_python
+import logging
 
+_logger = logging.getLogger(__name__)
 
 class BaseExternalDbsource(models.Model):
     """It provides logic for connection to a MSSQL data source."""
@@ -31,6 +33,7 @@ class BaseExternalDbsource(models.Model):
         return self._execute_mssql(sqlquery, sqlparams, metadata)
 
     def _connection_open_mssql(self):
+        _logger.info(self.conn_string_full)
         return sqlalchemy.create_engine(self.conn_string_full).connect()
 
     def _execute_mssql(self, sqlquery, sqlparams, metadata):

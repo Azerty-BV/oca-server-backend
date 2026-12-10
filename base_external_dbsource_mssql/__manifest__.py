@@ -13,7 +13,7 @@
     "depends": ["base_external_dbsource"],
     "external_dependencies": {
         "python": [
-            "pymssql",
+            "mssql_python",
             "sqlalchemy",
         ]
     },
